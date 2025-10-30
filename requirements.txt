@@ -1,0 +1,12 @@
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.5
+python-dotenv>=1.0
+requests>=2.32
+pytz>=2024.1
+python-dateutil>=2.9
+scikit-learn>=1.4
+numpy>=1.26
+reportlab>=4.0
+google-generativeai>=0.7.0
+pytest>=8.0

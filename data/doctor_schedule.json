@@ -1,0 +1,117 @@
+{
+  "working_hours": {
+    "2024-01-15": {
+      "start": "09:00",
+      "end": "17:00"
+    },
+    "2024-01-16": {
+      "start": "09:00",
+      "end": "17:00"
+    },
+    "2024-01-17": {
+      "start": "09:00",
+      "end": "17:00"
+    },
+    "2024-01-18": {
+      "start": "09:00",
+      "end": "17:00"
+    },
+    "2024-01-19": {
+      "start": "09:00",
+      "end": "17:00"
+    }
+  },
+  "bookings": [
+    {
+      "booking_id": "APPT-2024-001",
+      "date": "2024-01-15",
+      "start_time": "09:30",
+      "end_time": "10:00",
+      "appointment_type": "followup",
+      "patient": {
+        "name": "Jane Roe",
+        "email": "jane@example.com",
+        "phone": "+1-555-0000"
+      },
+      "reason": "Follow-up"
+    },
+    {
+      "booking_id": "APPT-2024-002",
+      "date": "2024-01-17",
+      "start_time": "14:30",
+      "end_time": "15:00",
+      "appointment_type": "consultation",
+      "patient": {
+        "name": "Mark Smith",
+        "email": "mark@example.com",
+        "phone": "+1-555-0001"
+      },
+      "reason": "Consultation"
+    },
+    {
+      "booking_id": "APPT-2024-01-17-871",
+      "date": "2024-01-17",
+      "start_time": "3:30",
+      "end_time": "04:00",
+      "appointment_type": "consultation",
+      "patient": {
+        "name": "John Doe",
+        "email": "john@example.com",
+        "phone": "+1-555-0100"
+      },
+      "reason": ""
+    },
+    {
+      "booking_id": "APPT-2024-01-17-247",
+      "date": "2024-01-17",
+      "start_time": "3:30",
+      "end_time": "04:00",
+      "appointment_type": "consultation",
+      "patient": {
+        "name": "John Doe",
+        "email": "john@example.com",
+        "phone": "+1-555-0100"
+      },
+      "reason": ""
+    },
+    {
+      "booking_id": "APPT-2024-01-17-921",
+      "date": "2024-01-17",
+      "start_time": "3:30",
+      "end_time": "04:00",
+      "appointment_type": "consultation",
+      "patient": {
+        "name": "John Doe",
+        "email": "john@example.com",
+        "phone": "+1-555-0100"
+      },
+      "reason": ""
+    },
+    {
+      "booking_id": "APPT-2025/11/01-773",
+      "date": "2025/11/01",
+      "start_time": "12:00",
+      "end_time": "12:30",
+      "appointment_type": "consult",
+      "patient": {
+        "name": "Krishna",
+        "email": "krishnabairagi2001@gmail.com",
+        "phone": "+919977887903"
+      },
+      "reason": "i am not felling well"
+    },
+    {
+      "booking_id": "APPT-2024-01-15-669",
+      "date": "2024-01-15",
+      "start_time": "10:00",
+      "end_time": "10:30",
+      "appointment_type": "consultation",
+      "patient": {
+        "name": "Patient",
+        "email": "test@gmail.com",
+        "phone": "9999988888 "
+      },
+      "reason": ""
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "Clinic Details": {
+    "Location": "123 Health St, Suite 200, New York, NY",
+    "Directions": "Near Central Station; entrance on Health St.",
+    "Parking": "Garage parking available on 2nd Ave; validate at front desk.",
+    "Hours": "Mon–Fri 8:00 AM–6:00 PM"
+  },
+  "Insurance & Billing": {
+    "Accepted Providers": "Blue Cross Blue Shield, Aetna, Cigna, UnitedHealthcare, Medicare",
+    "Payment Methods": "Credit/debit cards, HSA/FSA, cash",
+    "Billing Policies": "Co-pays due at visit; bills sent within 7 days"
+  },
+  "Visit Preparation": {
+    "Required Documents": "Photo ID, insurance card, list of medications",
+    "First Visit": "Arrive 15 minutes early for paperwork",
+    "What to Bring": "Referral if required, previous records"
+  },
+  "Policies": {
+    "Cancellation": "Please cancel at least 24 hours in advance",
+    "Late Arrival": "Arrivals >15 minutes late may be rescheduled",
+    "COVID-19": "Masks optional for most patients; ask if symptomatic"
+  },
+  "Contact": {
+    "Phone": "+1-555-123-4567",
+    "Email": "contact@healthcareplus.example"
+  }
+}

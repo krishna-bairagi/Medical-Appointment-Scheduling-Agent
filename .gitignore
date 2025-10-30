@@ -1,0 +1,40 @@
+# Global
+.DS_Store
+Thumbs.db
+*.log
+
+# Environment
+.env
+.env.*
+
+# Node / Frontend
+**/node_modules/
+**/dist/
+**/.vite/
+**/coverage/
+# Vite cache
+**/.cache/
+
+# Python / Backend
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+.venv/
+venv/
+env/
+
+# IDE/Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build artifacts
+build/
+
+# Local data/output
+/data/output/
+
+# OS-specific
+ehthumbs.db
+Desktop.ini

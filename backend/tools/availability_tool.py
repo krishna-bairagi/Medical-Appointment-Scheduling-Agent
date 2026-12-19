@@ -8,13 +8,21 @@ APPT_TYPES = {
     "specialist": 60,
 }
 
+
 def parse_time(s: str) -> datetime:
     return datetime.strptime(s, "%H:%M")
+
 
 def fmt_time(dt: datetime) -> str:
     return dt.strftime("%H:%M")
 
-def compute_available_slots(schedule: Dict, date: str, appointment_type: str, tod_pref: Optional[str] = None) -> List[Dict]:
+
+def compute_available_slots(
+    schedule: Dict,
+    date: str,
+    appointment_type: str,
+    tod_pref: Optional[str] = None,
+) -> List[Dict]:
     working = schedule["working_hours"].get(date)
     if not working:
         return []
@@ -33,15 +41,20 @@ def compute_available_slots(schedule: Dict, date: str, appointment_type: str, to
     while cur + timedelta(minutes=duration_min) <= end:
         s = cur
         e = cur + timedelta(minutes=duration_min)
-        available = all(not (s < be and e > bs) for (bs, be) in existing)
-        slot = {"start_time": fmt_time(s), "end_time": fmt_time(e), "available": available}
-        # time-of-day preference filter
         if tod_pref == "morning" and s.hour >= 12:
-            pass
-        elif tod_pref == "afternoon" and s.hour < 12:
-            pass
-        slots.append(slot)
+            cur += step
+            continue
+        if tod_pref == "afternoon" and s.hour < 12:
+            cur += step
+            continue
+        available = all(not (s < be and e > bs) for (bs, be) in existing)
+        if available:
+            slots.append(
+                {
+                    "start_time": fmt_time(s),
+                    "end_time": fmt_time(e),
+                    "available": True,
+                }
+            )
         cur += step
-    # only return available ones first
-    slots = [s for s in slots if s["available"]]
     return slots

@@ -1,87 +1,95 @@
 # Medical Appointment Scheduling Agent
 
-This project implements an intelligent conversational agent that schedules medical appointments via a Calendly-like API, recommends time slots intelligently, and answers clinic FAQs using a lightweight RAG system. It includes a FastAPI backend and an optional minimal React frontend.
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-0ea5e9?style=for-the-badge&logo=vercel&logoColor=white)](https://medical-appointment-scheduling-agen.vercel.app)
+
+**Live Demo:** [https://medical-appointment-scheduling-agen.vercel.app](https://medical-appointment-scheduling-agen.vercel.app)
+
+This project implements an intelligent conversational agent that schedules medical appointments via a Calendly-like API, recommends time slots intelligently, and answers clinic FAQs using a lightweight pure-Python TF-IDF RAG system. It includes a FastAPI backend, a responsive React + Vite frontend, and one-command Vercel serverless deployment.
 
 ## Features
-- Calendly-style integration (mock endpoints provided; can swap to real API)
-- Conversational scheduling with phases: needs → slot recommendation → booking
-- Appointment types & durations: consultation (30m), follow-up (15m), physical (45m), specialist (60m)
-- Smart slot suggestions based on preferences and schedule
-- FAQ answering via local RAG (TF-IDF similarity)
-- Context switching between scheduling and FAQ
-- Reschedule and cancellation stubs
+- **Live Conversational Scheduling:** Multi-turn booking across three phases — visit needs → date & slot recommendation → patient details & confirmation
+- **Context Switching with Clinic FAQ RAG:** Ask about insurance, clinic hours, parking, services, policies, or visit prep mid-booking without losing conversation state
+- **Smart Slot Recommendations:** Filters working hours and existing bookings by appointment duration (`consultation` 30m, `followup` 15m, `physical` 45m, `specialist` 60m) and time-of-day preference (morning/afternoon)
+- **Live Availability Explorer:** Interactive date, visit type, and time-of-day availability sidebar backed by `/api/calendly/availability`
+- **Serverless-Ready Architecture:** Pure-Python TF-IDF cosine similarity retrieval (zero heavy ML binary dependencies), stateless client-hydrated conversation continuity, and `/tmp` runtime persistence on Vercel
+- **Zero-Key Deterministic Mode:** Works 100% live out of the box without `GEMINI_API_KEY`, with optional Gemini empathetic response rewriting when configured
 
 ## Tech Stack
-- Backend: FastAPI (Python 3.10+)
-- LLM: pluggable; Gemini-supported empathetic rewrite with safe fallback
-- Vector Store: Local TF-IDF (scikit-learn) – simple, self-contained
-- Calendar API: Mock Calendly endpoints; can integrate real API
-- Frontend (optional): Minimal React chat interface
+- **Backend:** FastAPI (Python 3.12+), Pydantic v2
+- **RAG Vector Store:** Pure-Python TF-IDF + cosine similarity (`backend/rag/vector_store.py`) over `data/clinic_info.json`
+- **LLM Layer:** Pluggable `LLMRouter` with deterministic fallback and optional Gemini rewrite
+- **Frontend:** React 18 + Vite 5 SPA served alongside FastAPI via `api/index.py`
+- **Deployment:** Vercel Serverless (`vercel.json` + `api/index.py`)
 
-## Setup
-1. Create environment file from example:
-   - Copy `.env.example` to `.env` and fill values.
-   - Set `LLM_PROVIDER=gemini`, `LLM_MODEL=gemini-1.5-flash`, and `GEMINI_API_KEY`.
-   - Keep `USE_CALENDLY_MOCK=true` to use mock Calendly data only.
-2. Install Python dependencies:
-   - `python -m pip install -r requirements.txt`
-3. (Optional) Install Node dependencies for frontend:
-   - `cd frontend && npm install`
+## Setup & Local Development
+1. Install Python dependencies:
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
+2. Install frontend dependencies and build:
+   ```bash
+   cd frontend && npm ci && npm run build
+   ```
+3. Run the backend (or run both with Vite dev proxy):
+   ```bash
+   python -m uvicorn backend.main:app --reload --port 8000
+   # In another terminal (optional hot reload):
+   cd frontend && npm run dev
+   ```
+4. Optional Gemini empathetic rewrite:
+   - Set `LLM_PROVIDER=gemini`, `LLM_MODEL=gemini-1.5-flash`, and `GEMINI_API_KEY` in `.env`.
+   - Leave unset to run in deterministic mode (default).
 
-## Running
-- Backend: `python -m uvicorn backend.main:app --reload --port 8000`
-- Frontend (optional): `cd frontend && npm run dev`
-
-## Calendly (real API) Setup
-- Default uses mock Calendly (no setup needed); keep `USE_CALENDLY_MOCK=true`.
-- If integrating the real API, set `CALENDLY_API_KEY` and `CALENDLY_USER_URL` in `.env`.
-- Replace or extend the mock integration in `backend/api/calendly_integration.py` to call the real API.
-
-## System Design
-- Agent Conversation Flow: three phases with context persistence
-- Calendly Integration: abstraction layer for availability and booking
-- RAG Pipeline: TF-IDF retrieval over `data/clinic_info.json`
-- Tool Calling: availability and booking tools called by agent and API routes
-- Context Switching: agent maintains state per `conversation_id` and handles FAQs mid-flow
-
-## Scheduling Logic
-- Determines available slots from `data/doctor_schedule.json` working hours and existing bookings
-- Matches appointment duration to slot length
-- Prevents conflicts and respects buffer times
-- Suggests 3–5 slots based on user preferences (morning/afternoon, ASAP/date)
+## API Endpoints
+- `GET /api/health` (and `/health`) — service health & active LLM mode
+- `POST /api/chat` — conversational scheduling + RAG FAQ agent
+- `GET /api/clinic-info` — structured clinic knowledge base
+- `GET /api/schedule/dates` — available clinic dates and working hours
+- `GET /api/calendly/availability` — open slots filtered by `date`, `appointment_type`, and optional `time_of_day`
+- `POST /api/calendly/book` — direct booking endpoint returning booking ID and confirmation code
 
 ## Testing
-- Unit tests under `tests/test_agent.py` cover booking, FAQs, and edge cases
-- Example conversations mirror assessment scenarios
+```bash
+pytest -v
+```
+Unit and integration tests in `tests/test_agent.py` and `tests/test_api_and_vercel.py` cover conversational booking flows, mid-flow FAQ context switching, pure-Python TF-IDF ranking, time-of-day slot filtering, Vercel `/tmp` storage fallback, stateless multi-turn hydration, and `api/index.py` SPA + health routing.
 
 ## Project Structure
 ```
-apointment-scheduling-agent/
-├── README.md
-├── .env.example
-├── requirements.txt
-├── architecture_diagram.pdf  # auto-generated by script
+Medical-Appointment-Scheduling-Agent/
+├── api/
+│   └── index.py                  # Vercel FastAPI + StaticFiles SPA entrypoint
+├── vercel.json                   # Vercel build & function bundling config
+├── requirements.txt              # Lean serverless Python dependencies
 ├── backend/
 │   ├── main.py
+│   ├── storage.py                # Local + Vercel /tmp schedule persistence
 │   ├── agent/
 │   │   ├── scheduling_agent.py
 │   │   └── prompts.py
 │   ├── rag/
 │   │   ├── faq_rag.py
 │   │   ├── embeddings.py
-│   │   └── vector_store.py
+│   │   └── vector_store.py       # Pure-Python TF-IDF cosine similarity store
 │   ├── api/
 │   │   ├── chat.py
 │   │   └── calendly_integration.py
 │   ├── tools/
 │   │   ├── availability_tool.py
 │   │   └── booking_tool.py
+│   ├── llm/
+│   │   ├── llm_router.py
+│   │   └── gemini_client.py
 │   └── models/
 │       └── schemas.py
-├── frontend/  # optional
+├── frontend/
+│   ├── index.html
+│   ├── vite.config.js
 │   ├── package.json
 │   └── src/
 │       ├── App.jsx
+│       ├── main.jsx
+│       ├── styles.css
 │       └── components/
 │           ├── ChatInterface.jsx
 │           └── AppointmentConfirmation.jsx
@@ -89,10 +97,7 @@ apointment-scheduling-agent/
 │   ├── clinic_info.json
 │   └── doctor_schedule.json
 └── tests/
-    └── test_agent.py
+    ├── conftest.py
+    ├── test_agent.py
+    └── test_api_and_vercel.py
 ```
-
-## Notes
-- Empathetic tone and clear confirmations before booking
-- Graceful error handling and ambiguity clarification
-- Designed to swap in a real LLM and Calendly API easily

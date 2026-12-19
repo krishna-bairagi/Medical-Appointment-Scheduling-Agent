@@ -5,6 +5,10 @@
     "Parking": "Garage parking available on 2nd Ave; validate at front desk.",
     "Hours": "Mon–Fri 8:00 AM–6:00 PM"
   },
+  "Services": {
+    "Appointment Types": "General Consultation (30m), Follow-up Visit (15m), Physical Exam (45m), Specialist Consultation (60m)",
+    "Preventive Care": "Annual physicals, vaccinations, routine screenings, and chronic care follow-ups"
+  },
   "Insurance & Billing": {
     "Accepted Providers": "Blue Cross Blue Shield, Aetna, Cigna, UnitedHealthcare, Medicare",
     "Payment Methods": "Credit/debit cards, HSA/FSA, cash",

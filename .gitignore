@@ -3,9 +3,11 @@
 Thumbs.db
 *.log
 
-# Environment
+# Environment & Deploy
 .env
 .env.*
+.vercel
+.vercel/
 
 # Node / Frontend
 **/node_modules/
